@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>br.com.felipe</groupId>
-    <artifactId>QuickShopeEcommerce</artifactId>
+    <artifactId>QuickShopEcommerce</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>QuickShopeEcommerce</name>
     <description>QuickShopeEcommerce</description>
