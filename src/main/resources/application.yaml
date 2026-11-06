@@ -13,6 +13,14 @@ spring:
       host: localhost
       port: ${REDIS_PORT:6379}
 
+  cloud:
+    openfeign:
+      client:
+        config:
+          fakeStoreClient:
+            connectTimeout: 3000
+            readTimeout: 5000
+
 server:
   port: 8080
 
