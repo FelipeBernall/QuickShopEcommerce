@@ -1,5 +1,6 @@
 package br.com.felipe.quickshopeecommerce.carrinho.controller;
 
+import br.com.felipe.quickshopeecommerce.carrinho.controller.request.AdicionarItemRequest;
 import br.com.felipe.quickshopeecommerce.carrinho.entity.Carrinho;
 import br.com.felipe.quickshopeecommerce.carrinho.service.CarrinhoService;
 
@@ -14,6 +15,14 @@ public class CarrinhoController {
 
     public CarrinhoController(CarrinhoService service) {
         this.service = service;
+    }
+
+    @PostMapping("/{id}/itens")
+    public Carrinho adicionarItem(
+            @PathVariable String id,
+            @RequestBody AdicionarItemRequest request
+    ) {
+        return service.adicionarItem(id, request);
     }
 
     @PostMapping
