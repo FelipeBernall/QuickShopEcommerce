@@ -1,6 +1,7 @@
 package br.com.felipe.quickshopeecommerce.carrinho.service;
 
 import br.com.felipe.quickshopeecommerce.carrinho.controller.request.AdicionarItemRequest;
+import br.com.felipe.quickshopeecommerce.carrinho.controller.request.AtualizarQuantidadeRequest;
 import br.com.felipe.quickshopeecommerce.carrinho.entity.Carrinho;
 import br.com.felipe.quickshopeecommerce.carrinho.entity.ItemCarrinho;
 import br.com.felipe.quickshopeecommerce.carrinho.repository.CarrinhoRepository;
@@ -110,5 +111,81 @@ public class CarrinhoService {
         carrinho.setItens(itens);
 
         return repository.save(carrinho);
+    }
+
+    public Carrinho atualizarQuantidade(
+            String carrinhoId,
+            Long produtoId,
+            AtualizarQuantidadeRequest request
+    ) {
+        if (request == null || request.quantidade() == null
+                || request.quantidade() <= 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Quantidade invalida"
+            );
+        }
+
+        Carrinho carrinho = buscarPorId(carrinhoId);
+
+        List<ItemCarrinho> itens =
+                new ArrayList<>(carrinho.getItens());
+
+        for (int i = 0; i < itens.size(); i++) {
+
+            ItemCarrinho item = itens.get(i);
+
+            if (produtoId.equals(item.produtoId())) {
+
+                ItemCarrinho itemAtualizado = new ItemCarrinho(
+                        item.produtoId(),
+                        item.titulo(),
+                        item.precoUnitario(),
+                        request.quantidade()
+                );
+
+                itens.set(i, itemAtualizado);
+
+                carrinho.setItens(itens);
+                return repository.save(carrinho);
+            }
+        }
+
+        throw new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Produto nao encontrado no carrinho"
+        );
+    }
+
+    public Carrinho removerItem(
+            String carrinhoId,
+            Long produtoId
+    ) {
+        Carrinho carrinho = buscarPorId(carrinhoId);
+
+        List<ItemCarrinho> itens =
+                new ArrayList<>(carrinho.getItens());
+
+        boolean removido = itens.removeIf(
+                item -> produtoId.equals(item.produtoId())
+        );
+
+        if (!removido) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Produto nao encontrado no carrinho"
+            );
+        }
+
+        carrinho.setItens(itens);
+
+        return repository.save(carrinho);
+    }
+
+    public void excluir(String carrinhoId) {
+
+        Carrinho carrinho = buscarPorId(carrinhoId);
+
+        repository.delete(carrinho);
     }
 }
