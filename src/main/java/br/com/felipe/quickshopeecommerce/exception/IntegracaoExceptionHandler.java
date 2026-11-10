@@ -2,6 +2,8 @@ package br.com.felipe.quickshopeecommerce.exception;
 
 import feign.FeignException;
 import feign.RetryableException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +15,9 @@ import java.net.SocketTimeoutException;
 
 @RestControllerAdvice
 public class IntegracaoExceptionHandler {
+
+    private static final Logger log =
+            LoggerFactory.getLogger(IntegracaoExceptionHandler.class);
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ProblemDetail> tratarErroAplicacao(
@@ -45,7 +50,14 @@ public class IntegracaoExceptionHandler {
 
     @ExceptionHandler(FeignException.class)
     public ResponseEntity<ProblemDetail> tratarErroExterno(
-            FeignException ex) {
+            FeignException ex
+    ) {
+        log.error(
+                "Falha no Feign: tipo={}, status={}",
+                ex.getClass().getSimpleName(),
+                ex.status(),
+                ex
+        );
 
         return criarResposta(
                 HttpStatus.BAD_GATEWAY,

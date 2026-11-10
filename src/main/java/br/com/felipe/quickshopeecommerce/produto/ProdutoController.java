@@ -23,7 +23,7 @@ public class ProdutoController {
         return produtoService.buscarPorId(id);
     }
 
-    @GetMapping("/products")
+    @GetMapping
     public List<ProdutoExternoResponse> buscarTodos() {
         return produtoService.buscarTodos();
     }
